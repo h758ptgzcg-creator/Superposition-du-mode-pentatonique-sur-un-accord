@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modes Pentatoniques sur Accords - Exercice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-card: #1c2128;
+            --accent-gold: #d4a574;
+            --accent-gold-dim: #a67c52;
+            --accent-green: #3fb950;
+            --accent-red: #f85149;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+            --border-color: #30363d;
+            --border-accent: #d4a574;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', Georgia, serif;
+            background: var(--bg-primary);
+            background-image: 
+                radial-gradient(ellipse at 20% 0%, rgba(212, 165, 116, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(212, 165, 116, 0.05) 0%, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .author {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .music-icon {
+            font-size: 1.5rem;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+
+        .chord-name {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dim));
+            color: var(--bg-primary);
+            padding: 0.2rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+        }
+
+        .instructions {
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent-gold);
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .modes-selection {
+            margin: 1.5rem 0;
+        }
+
+        .modes-section {
+            margin-bottom: 1.25rem;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .mode-option {
+            position: relative;
+        }
+
+        .mode-option input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .mode-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+        }
+
+        .mode-label:hover {
+            border-color: var(--accent-gold-dim);
+            background: rgba(212, 165, 116, 0.1);
+        }
+
+        .mode-option input:checked + .mode-label {
+            border-color: var(--accent-gold);
+            background: rgba(212, 165, 116, 0.15);
+            color: var(--accent-gold);
+        }
+
+        .checkbox-custom {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .mode-option input:checked + .mode-label .checkbox-custom {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+
+        .checkbox-custom::after {
+            content: '✓';
+            color: var(--bg-primary);
+            font-size: 12px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .mode-option input:checked + .mode-label .checkbox-custom::after {
+            opacity: 1;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Crimson Pro', Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dim));
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-gold-dim);
+        }
+
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            border-radius: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback.correct {
+            background: rgba(63, 185, 80, 0.1);
+            border: 1px solid var(--accent-green);
+        }
+
+        .feedback.incorrect {
+            background: rgba(248, 81, 73, 0.1);
+            border: 1px solid var(--accent-red);
+        }
+
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .feedback.correct .feedback-header {
+            color: var(--accent-green);
+        }
+
+        .feedback.incorrect .feedback-header {
+            color: var(--accent-red);
+        }
+
+        .feedback-content {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .feedback-content strong {
+            color: var(--text-primary);
+        }
+
+        .explanation-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .explanation-title {
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .mode-analysis {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            background: var(--bg-secondary);
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin: 0.5rem 0;
+        }
+
+        .mode-valid {
+            color: var(--accent-green);
+        }
+
+        .mode-invalid {
+            color: var(--accent-red);
+        }
+
+        .reference-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .reference-title {
+            font-size: 1rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .reference-content {
+            display: none;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .reference-content.open {
+            display: block;
+        }
+
+        .reference-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        .reference-table th,
+        .reference-table td {
+            padding: 0.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .reference-table th {
+            color: var(--accent-gold);
+            font-weight: 500;
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .score-value {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .question-card {
+                padding: 1.25rem;
+            }
+
+            .modes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons-container {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .reference-table {
+                font-size: 0.7rem;
+            }
+
+            .reference-table th,
+            .reference-table td {
+                padding: 0.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎹 Modes Pentatoniques sur Accords</h1>
+            <p class="subtitle">Identifier les transpositions du mode pentatonique sur un accord</p>
+            <p class="author">D'après la méthodologie du Prof. André Cayer (Université de Sherbrooke)</p>
+        </header>
+
+        <div class="score-display">
+            Score : <span class="score-value" id="score">0</span> / <span id="total">0</span>
+        </div>
+
+        <div class="question-card">
+            <div class="question-header">
+                <span class="music-icon">🎵</span>
+                <span id="question-intro">Commençons ! Voici votre premier accord :</span>
+            </div>
+            
+            <p class="question-text">
+                Dans la tonalité de <strong>Do majeur</strong>, l'accord est <span class="chord-name" id="current-chord">C</span>
+            </p>
+
+            <div class="instructions">
+                Indique <strong>tous</strong> les modes pentatoniques de l'environnement diatonique de Do majeur / La mineur naturel qui sont autorisés sur cet accord. Un mode pentatonique proposé ne doit contenir que des notes de base (NB) ou des extensions permissibles.
+            </div>
+
+            <div class="modes-selection">
+                <div class="modes-section">
+                    <div class="section-title">Modes Pentatoniques Majeurs</div>
+                    <div class="modes-grid">
+                        <div class="mode-option">
+                            <input type="checkbox" id="do-p" name="modes" value="do(p)">
+                            <label class="mode-label" for="do-p">
+                                <span class="checkbox-custom"></span>
+                                do(p)
+                            </label>
+                        </div>
+                        <div class="mode-option">
+                            <input type="checkbox" id="fa-p" name="modes" value="fa(p)">
+                            <label class="mode-label" for="fa-p">
+                                <span class="checkbox-custom"></span>
+                                fa(p)
+                            </label>
+                        </div>
+                        <div class="mode-option">
+                            <input type="checkbox" id="sol-p" name="modes" value="sol(p)">
+                            <label class="mode-label" for="sol-p">
+                                <span class="checkbox-custom"></span>
+                                sol(p)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modes-section">
+                    <div class="section-title">Modes Pentatoniques Mineurs</div>
+                    <div class="modes-grid">
+                        <div class="mode-option">
+                            <input type="checkbox" id="re-pm" name="modes" value="ré(p)m">
+                            <label class="mode-label" for="re-pm">
+                                <span class="checkbox-custom"></span>
+                                ré(p)m
+                            </label>
+                        </div>
+                        <div class="mode-option">
+                            <input type="checkbox" id="mi-pm" name="modes" value="mi(p)m">
+                            <label class="mode-label" for="mi-pm">
+                                <span class="checkbox-custom"></span>
+                                mi(p)m
+                            </label>
+                        </div>
+                        <div class="mode-option">
+                            <input type="checkbox" id="la-pm" name="modes" value="la(p)m">
+                            <label class="mode-label" for="la-pm">
+                                <span class="checkbox-custom"></span>
+                                la(p)m
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modes-section">
+                    <div class="section-title">Mode Pentatonique Mineur ♭5</div>
+                    <div class="modes-grid">
+                        <div class="mode-option">
+                            <input type="checkbox" id="si-pmb5" name="modes" value="si(p)mb5">
+                            <label class="mode-label" for="si-pmb5">
+                                <span class="checkbox-custom"></span>
+                                si(p)m♭5
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="buttons-container">
+                <button class="btn btn-primary" id="submit-btn" onclick="checkAnswer()">Vérifier ma réponse</button>
+                <button class="btn btn-secondary" id="next-btn" onclick="newQuestion()">Nouvelle question</button>
+            </div>
+
+            <div id="feedback" class="feedback hidden"></div>
+        </div>
+
+        <div class="reference-section">
+            <div class="reference-title" onclick="toggleReference()">
+                📚 Référence - Notes de base et extensions <span id="toggle-arrow">▶</span>
+            </div>
+            <div class="reference-content" id="reference-content">
+                <p><strong>Notes de base (NB) des accords :</strong></p>
+                <table class="reference-table">
+                    <tr><th>Accord</th><th>Notes de base</th><th>Extensions</th></tr>
+                    <tr><td>C</td><td>do, mi, sol, la</td><td>ré, si</td></tr>
+                    <tr><td>Dm</td><td>ré, fa, la, do</td><td>mi, sol, si</td></tr>
+                    <tr><td>Em</td><td>mi, sol, si, ré</td><td>la</td></tr>
+                    <tr><td>F</td><td>fa, la, do, ré</td><td>sol, si, mi</td></tr>
+                    <tr><td>G</td><td>sol, si, ré, fa</td><td>la, mi</td></tr>
+                    <tr><td>Am</td><td>la, do, mi, sol</td><td>si, ré</td></tr>
+                    <tr><td>Bm♭5</td><td>si, ré, fa, la</td><td>mi, sol</td></tr>
+                </table>
+
+                <p style="margin-top: 1rem;"><strong>Modes pentatoniques :</strong></p>
+                <table class="reference-table">
+                    <tr><th>Mode</th><th>Notes</th></tr>
+                    <tr><td>do(p)</td><td>do, ré, mi, sol, la</td></tr>
+                    <tr><td>fa(p)</td><td>fa, sol, la, do, ré</td></tr>
+                    <tr><td>sol(p)</td><td>sol, la, si, ré, mi</td></tr>
+                    <tr><td>ré(p)m</td><td>ré, fa, sol, la, do</td></tr>
+                    <tr><td>mi(p)m</td><td>mi, sol, la, si, ré</td></tr>
+                    <tr><td>la(p)m</td><td>la, do, ré, mi, sol</td></tr>
+                    <tr><td>si(p)m♭5</td><td>si, ré, mi, fa, la</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données musicales selon le livre Creative Music Project (Cayer, 2026)
+        const chordData = {
+            'C': {
+                baseNotes: ['do', 'mi', 'sol', 'la'],
+                extensions: ['ré', 'si']
+            },
+            'Dm': {
+                baseNotes: ['ré', 'fa', 'la', 'do'],
+                extensions: ['mi', 'sol', 'si']
+            },
+            'Em': {
+                baseNotes: ['mi', 'sol', 'si', 'ré'],
+                extensions: ['la']
+            },
+            'F': {
+                baseNotes: ['fa', 'la', 'do', 'ré'],
+                extensions: ['sol', 'si', 'mi']
+            },
+            'G': {
+                baseNotes: ['sol', 'si', 'ré', 'fa'],
+                extensions: ['la', 'mi']
+            },
+            'Am': {
+                baseNotes: ['la', 'do', 'mi', 'sol'],
+                extensions: ['si', 'ré']
+            },
+            'Bmb5': {
+                baseNotes: ['si', 'ré', 'fa', 'la'],
+                extensions: ['mi', 'sol']
+            }
+        };
+
+        const pentatonicModes = {
+            'do(p)': {
+                notes: ['do', 'ré', 'mi', 'sol', 'la'],
+                type: 'majeur',
+                display: 'do(p)'
+            },
+            'fa(p)': {
+                notes: ['fa', 'sol', 'la', 'do', 'ré'],
+                type: 'majeur',
+                display: 'fa(p)'
+            },
+            'sol(p)': {
+                notes: ['sol', 'la', 'si', 'ré', 'mi'],
+                type: 'majeur',
+                display: 'sol(p)'
+            },
+            'ré(p)m': {
+                notes: ['ré', 'fa', 'sol', 'la', 'do'],
+                type: 'mineur',
+                display: 'ré(p)m'
+            },
+            'mi(p)m': {
+                notes: ['mi', 'sol', 'la', 'si', 'ré'],
+                type: 'mineur',
+                display: 'mi(p)m'
+            },
+            'la(p)m': {
+                notes: ['la', 'do', 'ré', 'mi', 'sol'],
+                type: 'mineur',
+                display: 'la(p)m'
+            },
+            'si(p)mb5': {
+                notes: ['si', 'ré', 'mi', 'fa', 'la'],
+                type: 'mineur b5',
+                display: 'si(p)m♭5'
+            }
+        };
+
+        // Pré-calcul des modes valides pour chaque accord
+        const validModesPerChord = {};
+        
+        for (const [chordName, chord] of Object.entries(chordData)) {
+            const availableNotes = [...chord.baseNotes, ...chord.extensions];
+            validModesPerChord[chordName] = [];
+            
+            for (const [modeName, mode] of Object.entries(pentatonicModes)) {
+                const allNotesValid = mode.notes.every(note => availableNotes.includes(note));
+                if (allNotesValid) {
+                    validModesPerChord[chordName].push(modeName);
+                }
+            }
+        }
+
+        // État du jeu
+        let currentChord = '';
+        let score = 0;
+        let totalQuestions = 0;
+        let hasAnswered = false;
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            newQuestion();
+        });
+
+        function newQuestion() {
+            // Réinitialiser l'état
+            hasAnswered = false;
+            
+            // Choisir un accord aléatoire
+            const chords = Object.keys(chordData);
+            currentChord = chords[Math.floor(Math.random() * chords.length)];
+            
+            // Mettre à jour l'affichage
+            const chordDisplay = currentChord === 'Bmb5' ? 'Bm♭5' : currentChord;
+            document.getElementById('current-chord').textContent = chordDisplay;
+            document.getElementById('question-intro').textContent = 'Voici votre accord :';
+            
+            // Réinitialiser les checkboxes
+            document.querySelectorAll('input[name="modes"]').forEach(cb => {
+                cb.checked = false;
+                cb.disabled = false;
+            });
+            
+            // Cacher le feedback
+            document.getElementById('feedback').classList.add('hidden');
+            
+            // Activer le bouton de soumission
+            document.getElementById('submit-btn').disabled = false;
+        }
+
+        function checkAnswer() {
+            if (hasAnswered) return;
+            hasAnswered = true;
+            
+            // Récupérer les modes sélectionnés
+            const selectedModes = [];
+            document.querySelectorAll('input[name="modes"]:checked').forEach(cb => {
+                selectedModes.push(cb.value);
+            });
+            
+            // Obtenir les modes corrects pour cet accord
+            const correctModes = validModesPerChord[currentChord];
+            
+            // Vérifier si la réponse est correcte
+            const selectedSet = new Set(selectedModes);
+            const correctSet = new Set(correctModes);
+            const isCorrect = selectedSet.size === correctSet.size && 
+                             [...selectedSet].every(m => correctSet.has(m));
+            
+            totalQuestions++;
+            if (isCorrect) {
+                score++;
+            }
+            
+            // Mettre à jour le score
+            document.getElementById('score').textContent = score;
+            document.getElementById('total').textContent = totalQuestions;
+            
+            // Générer le feedback
+            const feedbackEl = document.getElementById('feedback');
+            feedbackEl.classList.remove('hidden', 'correct', 'incorrect');
+            
+            if (isCorrect) {
+                feedbackEl.classList.add('correct');
+                feedbackEl.innerHTML = `
+                    <div class="feedback-header">✅ Correct !</div>
+                    <div class="feedback-content">
+                        Excellente réponse ! Les modes pentatoniques valides pour <strong>${currentChord === 'Bmb5' ? 'Bm♭5' : currentChord}</strong> sont bien : 
+                        <strong>${correctModes.map(m => pentatonicModes[m].display).join(', ')}</strong>
+                    </div>
+                `;
+            } else {
+                feedbackEl.classList.add('incorrect');
+                
+                // Analyser les erreurs
+                const missed = correctModes.filter(m => !selectedSet.has(m));
+                const extra = selectedModes.filter(m => !correctSet.has(m));
+                
+                let errorText = '';
+                if (missed.length > 0) {
+                    errorText += `<p>❌ Modes oubliés : <strong>${missed.map(m => pentatonicModes[m].display).join(', ')}</strong></p>`;
+                }
+                if (extra.length > 0) {
+                    errorText += `<p>❌ Modes incorrects : <strong>${extra.map(m => pentatonicModes[m].display).join(', ')}</strong></p>`;
+                }
+                
+                // Générer l'explication détaillée
+                const chord = chordData[currentChord];
+                const availableNotes = [...chord.baseNotes, ...chord.extensions];
+                
+                let explanationHTML = `<div class="explanation-section">
+                    <div class="explanation-title">📖 Explication :</div>
+                    <p>Pour l'accord <strong>${currentChord === 'Bmb5' ? 'Bm♭5' : currentChord}</strong>, le bassin de notes disponibles est :</p>
+                    <div class="mode-analysis">
+                        Notes de base : ${chord.baseNotes.join(', ')}<br>
+                        Extensions : ${chord.extensions.join(', ')}<br>
+                        <strong>Total : ${availableNotes.join(', ')}</strong>
+                    </div>
+                    <p style="margin-top: 0.75rem;">Analyse de chaque mode :</p>`;
+                
+                for (const [modeName, mode] of Object.entries(pentatonicModes)) {
+                    const missingNotes = mode.notes.filter(n => !availableNotes.includes(n));
+                    const isValid = missingNotes.length === 0;
+                    
+                    explanationHTML += `
+                        <div class="mode-analysis">
+                            <span class="${isValid ? 'mode-valid' : 'mode-invalid'}">
+                                ${isValid ? '✓' : '✗'} ${mode.display}
+                            </span> = ${mode.notes.join(', ')}
+                            ${!isValid ? `<br><span style="color: var(--accent-red);">→ Note(s) absente(s) : ${missingNotes.join(', ')}</span>` : ''}
+                        </div>`;
+                }
+                
+                explanationHTML += '</div>';
+                
+                feedbackEl.innerHTML = `
+                    <div class="feedback-header">❌ Incorrect</div>
+                    <div class="feedback-content">
+                        ${errorText}
+                        <p style="margin-top: 0.75rem;">La bonne réponse était : <strong>${correctModes.map(m => pentatonicModes[m].display).join(', ')}</strong></p>
+                        ${explanationHTML}
+                    </div>
+                `;
+            }
+            
+            // Désactiver le bouton de soumission
+            document.getElementById('submit-btn').disabled = true;
+        }
+
+        function toggleReference() {
+            const content = document.getElementById('reference-content');
+            const arrow = document.getElementById('toggle-arrow');
+            content.classList.toggle('open');
+            arrow.textContent = content.classList.contains('open') ? '▼' : '▶';
+        }
+    </script>
+</body>
+</html>
+
